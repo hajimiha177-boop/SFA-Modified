@@ -1,1 +1,31 @@
-/workspace/sfa/src/SFA-1.14.11-cockpit-source-README.txt
+SFA 修改版（驾驶舱首页）源码包
+================================
+
+内容
+----
+这是基于 SagerNet/sing-box-for-android 1.14.11 修改的 Android Studio 工程源码，包含驾驶舱首页、网络环境状态、直连/规则/全局模式切换、节点快捷切换、延迟显示、服务启停控件，以及应用名称和启动器图标修改。
+
+app/libs/libbox.aar 是构建所需的 sing-box Android 核心预编译依赖，包内包含 arm64-v8a 原生库。本源码包面向 ARM64-v8a 设备构建。
+
+为保护签名安全，源码包不含任何 JKS/keystore 文件、签名密码或个人密钥。也不包含 .git 历史记录和 Gradle 构建缓存。
+
+构建
+----
+1. 使用 Android Studio 打开解压后的工程根目录。
+2. 使用 JDK 17，并安装工程所需 Android SDK（compileSdk 37）及 NDK（工程配置指定 28.0.13004108）。首次构建需要联网下载 Gradle 依赖。
+3. 在工程根目录运行：
+   ./gradlew :app:assembleOtherRelease
+4. 构建输出位于 app/build/outputs/apk/other/release/。选择文件名含 arm64-v8a 的 APK。
+
+Release 变体要求自行配置签名。app/build.gradle.kts 支持通过 LOCAL_PROPERTIES 环境变量（Base64 编码的 Java properties）或本机 local.properties 提供 KEYSTORE_PATH、KEYSTORE_PASS、ALIAS_NAME、ALIAS_PASS。请自行创建和保管签名密钥；本包不包含构建本次交付 APK 使用的个人密钥。自行签名生成的 APK 与本次交付 APK 的证书不同，不能作为其升级包。
+
+版本信息
+--------
+应用版本：1.14.11（versionCode 763）
+应用包名：io.nekohasekai.sfa.cockpit
+目标 ABI：arm64-v8a
+核心版本：sing-box v1.14.11
+上游 Android 项目：https://github.com/SagerNet/sing-box-for-android
+核心项目：https://github.com/SagerNet/sing-box
+
+请遵循工程内 LICENSE 及各依赖组件的上游许可证。
